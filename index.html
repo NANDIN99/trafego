@@ -645,6 +645,24 @@
   .q-tiles.q-compact button { height: 44px; border-radius: 999px; padding: 0 12px; justify-content: center; }
   .q-tiles.q-compact button b { font-size: 14px; }
 
+  /* Barra de baixo fixa: não sai do lugar ao dar zoom no celular */
+  @media (max-width: 880px) {
+    .bnav, .q-sticky {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      transform: translate3d(0,0,0); -webkit-transform: translate3d(0,0,0);
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      will-change: transform;
+    }
+  }
+
+  /* Textos do rodapé (Início, Buscar, Suporte, Carrinho, Entrar) */
+  .bnav .bi, .bnav #loginLabel {
+    font-family: Geist, "Geist Reserva", "Geist Reserva R", sans-serif;
+    font-size: 11px; font-weight: 500; line-height: 11px; color: #e7e6ea;
+  }
+
+  .bnav .bi.bmid { font-weight: 500; color: #e7e6ea; }
+
   /* Carrinho */
 
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
