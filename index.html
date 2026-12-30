@@ -1112,6 +1112,15 @@
       });
     }catch(e){}
   }
+  // No celular o som só toca depois de um toque: liga o áudio no primeiro toque da página
+  function unlockAudio(){
+    try{
+      _ac = _ac || new (window.AudioContext||window.webkitAudioContext)();
+      if(_ac.state==='suspended') _ac.resume();
+      const b=_ac.createBuffer(1,1,22050), s=_ac.createBufferSource(); s.buffer=b; s.connect(_ac.destination); s.start(0);
+    }catch(e){}
+  }
+  ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev, unlockAudio, {once:false, passive:true}));
   function sfx(){
     clearTimeout(_settleT); _settleT=setTimeout(settleSfx, 350); // toca quando a pessoa para
     try{
