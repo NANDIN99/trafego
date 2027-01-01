@@ -404,7 +404,8 @@
   .q-label { font-weight: 600; margin-bottom: 10px; }
   .q-step { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .q-step button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: #15171f; color: #f5f5f7; font-size: 1.3rem; cursor: pointer; }
-  .q-num { display: flex; align-items: baseline; gap: 6px; }
+  .q-num { display: flex; align-items: baseline; justify-content: center; gap: 6px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
+  .q-step button { flex: none; }
   .q-num b { font-size: 2rem; font-weight: 700; }
   .q-num span { color: #9a9aa3; font-size: .9rem; }
   .q-badge.good { background: #15803D; color: #fff; }
