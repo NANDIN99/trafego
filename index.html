@@ -631,7 +631,7 @@
   .q-range::-webkit-slider-thumb { width: 40px; height: 40px; }
   .q-tiles.q-compact { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; }
   .q-picker .q-tiles.q-wrap, .q-tiles.q-wrap { display: flex; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 8px; padding: 12px 6px 6px; }
-  .q-tiles.q-wrap button { flex: none; }
+  .q-tiles.q-wrap button { flex: 1 1 0 !important; min-width: 0 !important; padding: 0 6px; }
   .q-tiles.q-compact button { min-width: 64px; width: auto; height: 44px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #1a1a1f; border: 1px solid #2a2a2e; flex-direction: row; gap: 6px; }
   .q-tiles.q-compact button b { font-size: .9rem; font-weight: 700; color: #f5f5f7; }
   .q-tiles.q-compact button small { display: none; }
@@ -804,7 +804,7 @@
 
   b, strong { font-weight: 600; }
   h1, h2, h3 { font-weight: 800; }
-  @media (max-width: 880px) { .q-tiles.q-wrap { flex-wrap: nowrap; gap: 8px; } .q-tiles.q-wrap button { min-width: 64px !important; width: auto; flex: none; padding: 0 12px; } .q-tiles.q-wrap button b { font-size: 14px; } }
+  @media (max-width: 880px) { .q-tiles.q-wrap { flex-wrap: nowrap; gap: 8px; } .q-tiles.q-wrap button { min-width: 64px !important; width: auto; flex: none !important; padding: 0 12px; } .q-tiles.q-wrap button b { font-size: 14px; } }
 </style>
 </head>
 <body>
