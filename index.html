@@ -404,8 +404,10 @@
   .q-label { font-weight: 600; margin-bottom: 10px; }
   .q-step { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .q-step button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: #15171f; color: #f5f5f7; font-size: 1.3rem; cursor: pointer; }
-  .q-num { display: flex; align-items: baseline; justify-content: center; gap: 6px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
   .q-step button { flex: none; }
+  .q-num { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 6px; flex: 1; min-width: 0; text-align: center; }
+  .q-num b { white-space: nowrap; }
+  .q-num.q-stack { flex-direction: column; align-items: center; gap: 2px; }
   .q-num b { font-size: 2rem; font-weight: 700; }
   .q-num span { color: #9a9aa3; font-size: .9rem; }
   .q-badge.good { background: #15803D; color: #fff; }
@@ -1142,7 +1144,7 @@
     const q=cur.qty, n=q.toLocaleString('pt-BR');
     $q('#qProd').textContent = q < 1000 ? n+' • '+cur.base : n+' '+cur.base;
   }
-  function setQty(v){ if(cur.continuous){ cur.qty=Math.max(cur.min,Math.min(cur.max,Math.round(v/50)*50)); } else { const V=valsList(); let best=V[0]; V.forEach(x=>{ if(Math.abs(x-v)<Math.abs(best-v)) best=x; }); cur.qty=best; } $q('#qNum').textContent=cur.qty.toLocaleString('pt-BR'); $q('#qRange').value=cur.continuous?cur.qty:Math.max(0,valsList().indexOf(cur.qty)); paintRange();
+  function setQty(v){ if(cur.continuous){ cur.qty=Math.max(cur.min,Math.min(cur.max,Math.round(v/50)*50)); } else { const V=valsList(); let best=V[0]; V.forEach(x=>{ if(Math.abs(x-v)<Math.abs(best-v)) best=x; }); cur.qty=best; } $q('#qNum').textContent=cur.qty.toLocaleString('pt-BR'); $q('#qNum').parentElement.classList.toggle('q-stack', cur.qty>=1000); $q('#qRange').value=cur.continuous?cur.qty:Math.max(0,valsList().indexOf(cur.qty)); paintRange();
     $q('#qTotal').textContent=fmt(priceFor(cur.qty)); paintRange();
     $q('#qMin').textContent='Mín. '+cur.min+' · máx. '+cur.max.toLocaleString('pt-BR');
     const tot=priceFor(cur.qty), oldTot=cur.qty*cur.old;
