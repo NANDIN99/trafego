@@ -617,7 +617,7 @@
   #qBuy { order: -1; }
   .q-actions .q-btn { border-radius: 12px; padding: 14px; }
   .q-info { display: flex; flex-direction: column; }
-  .q-picker .q-tiles { display: flex; flex-wrap: nowrap; gap: 8px; }
+  .q-picker .q-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 
   /* Página do produto: estilo e tamanho da referência (PC e celular) */
@@ -630,6 +630,8 @@
   .q-range { margin: 14px 0 16px; }
   .q-range::-webkit-slider-thumb { width: 40px; height: 40px; }
   .q-tiles.q-compact { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; }
+  .q-picker .q-tiles.q-wrap, .q-tiles.q-wrap { display: flex; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 8px; padding: 12px 6px 6px; }
+  .q-tiles.q-wrap button { flex: none; }
   .q-tiles.q-compact button { min-width: 64px; width: auto; height: 44px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #1a1a1f; border: 1px solid #2a2a2e; flex-direction: row; gap: 6px; }
   .q-tiles.q-compact button b { font-size: .9rem; font-weight: 700; color: #f5f5f7; }
   .q-tiles.q-compact button small { display: none; }
@@ -802,6 +804,7 @@
 
   b, strong { font-weight: 600; }
   h1, h2, h3 { font-weight: 800; }
+  @media (max-width: 880px) { .q-tiles.q-wrap { flex-wrap: nowrap; gap: 8px; } .q-tiles.q-wrap button { min-width: 64px !important; width: auto; flex: none; padding: 0 12px; } .q-tiles.q-wrap button b { font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -997,7 +1000,7 @@
             
             <h3>Curtidas Pub/Reels</h3>
             <div class="pr"><s>R$ 25,00</s><span class="off">até -85%</span></div>
-            <div class="row"><span class="price">R$ 0,00</span><button class="add" data-unit="curtidas" data-min="50" data-out="1" data-tiers='{"50":5.89}' data-max="20000" data-id="curt-pr-500" data-name="500 curtidas Pub/Reels" data-price="0">Adicionar</button></div>
+            <div class="row"><span class="price">R$ 0,00</span><button class="add" data-unit="curtidas" data-min="50" data-out="1" data-presets="100,300,500,1000,10000" data-tiers='{"50":5.89}' data-max="20000" data-id="curt-pr-500" data-name="500 curtidas Pub/Reels" data-price="0">Adicionar</button></div>
           </div>
         </div>
         <div class="card" data-cat="views">
@@ -1155,7 +1158,7 @@
     $q('#qStkTotal').textContent=fmt(priceFor(cur.qty)); $q('#qStkName').textContent=cur.qty.toLocaleString('pt-BR')+' '+cur.unit;
     document.querySelectorAll('#qTiles button').forEach(b=>b.classList.toggle('on', +b.dataset.q===cur.qty)); }
   function buildTiles(){
-    const box=$q('#qTiles'); box.innerHTML=''; box.classList.toggle('q-compact', !!cur.noprice);
+    const box=$q('#qTiles'); box.innerHTML=''; box.classList.toggle('q-compact', !!cur.noprice || cur.unit==='curtidas'); box.classList.toggle('q-wrap', cur.unit==='curtidas');
     (cur.presets||PRESETS).filter(q=>(q>=cur.min && q<=cur.max) || cur.out.includes(q)).forEach(q=>{
       const b=document.createElement('button'); b.type='button'; b.dataset.q=q;
       const isOut=cur.out.includes(q);
