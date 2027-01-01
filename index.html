@@ -163,7 +163,7 @@
   .cat.on { background: var(--cyan); border-color: var(--cyan); color: #04101f; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; transition: transform .2s, border-color .2s; }
-  .card:hover { border-color: var(--blue); }
+
   .card .net { display: inline-block; align-self: flex-start; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--cyan); padding: 5px 10px; border-radius: 8px; }
   .card h3 { margin: 4px 0 0; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; }
   .card .info { color: var(--muted); font-size: .88rem; flex: 1; }
@@ -511,8 +511,8 @@
   .q-min { color: #9a9aa3; font-size: .8rem; text-align: center; margin: 12px 0 0; }
   .q-total-val { display: flex; flex-direction: column; align-items: flex-end; }
   .q-total-val small { font-size: .8rem; color: #9a9aa3; }
-  .q-total-val s { margin-right: 6px; }
-  .q-total-val em { font-style: normal; color: #22c55e; }
+  .q-total-val s { margin-right: 6px; font-family: Geist, "Geist Reserva", "Geist Reserva R", sans-serif; font-size: 12px; font-weight: 400; line-height: 18px; color: #a09daa; }
+  .q-total-val em { font-style: normal; font-family: Geist, "Geist Reserva", "Geist Reserva R", sans-serif; font-size: 12px; font-weight: 400; line-height: 18px; color: #4ade80; }
   .q-tiles button { position: relative; }
   .q-badge { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); background: #d97706; color: #111; font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
   .q-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 6px; background: radial-gradient(circle, #7a7f8c 2px, transparent 2.5px) 0 50% / 12.5% 100% repeat-x, linear-gradient(90deg, #f5f5f7 var(--p,0%), #2a2d38 var(--p,0%)); }
@@ -974,7 +974,7 @@
             
             <h3>Seguidores Brasileiros</h3>
             <div class="pr"><s>R$ 18,00</s><span class="off">até -82%</span></div>
-            <div class="row"><span class="price">R$ 0,00</span><button class="add" data-unit="seguidores" data-min="50" data-presets="1,50,200,500,5000,20000" data-slider="1,50,100,200,300,400,500,1000,2000,5000,10000,20000" data-out="1" data-tiers='{"100":11.12,"1":0.02,"50":5.98,"200":19.98,"300":28.93,"400":31.64,"500":41.99,"1000":69.78,"2000":131.00,"5000":298.02,"10000":498.08,"20000":798.11}' data-max="20000" data-id="seg-br-500" data-name="500 seguidores brasileiros Instagram" data-price="0">Adicionar</button></div>
+            <div class="row"><span class="price">R$ 0,00</span><button class="add" data-unit="seguidores" data-min="50" data-discounts='{"50":67,"100":73,"200":75,"300":68,"400":68,"500":82,"1000":77,"5000":58,"10000":65,"20000":72}' data-presets="1,50,200,500,5000,20000" data-slider="1,50,100,200,300,400,500,1000,2000,5000,10000,20000" data-out="1" data-tiers='{"100":11.12,"1":0.02,"50":5.98,"200":19.98,"300":28.93,"400":31.64,"500":41.99,"1000":69.78,"2000":131.00,"5000":298.02,"10000":498.08,"20000":798.11}' data-max="20000" data-id="seg-br-500" data-name="500 seguidores brasileiros Instagram" data-price="0">Adicionar</button></div>
           </div>
         </div>
         <div class="card" data-cat="seg-ba">
@@ -984,7 +984,7 @@
             
             <h3>Seguidores Baratos</h3>
             <div class="pr"><s>R$ 22,00</s><span class="off">até -89%</span></div>
-            <div class="row"><span class="price">R$ 0,00</span><button class="add" data-unit="seguidores" data-min="100" data-nobadge="1" data-noprice="1" data-slider="100,200,300,450,500,600,800,1000,2000,3000,4000,5000,10000,15000,20000" data-presets="100,500,1000,5000,20000" data-out="1" data-tiers='{"100":6.21,"200":10.99,"300":15.49,"450":18.45,"500":23.94,"600":26.94,"800":32.45,"1000":42.52,"2000":81.23,"3000":116.59,"4000":151.89,"5000":168.98,"10000":250.32,"15000":365.00,"20000":470.54}' data-max="20000" data-id="seg-ba-500" data-name="500 seguidores baratos Instagram" data-price="0">Adicionar</button></div>
+            <div class="row"><span class="price">R$ 0,00</span><button class="add" data-unit="seguidores" data-min="100" data-discounts='{"100":71,"200":76,"300":78,"450":79,"500":79,"600":81,"800":82,"1000":82,"2000":82,"3000":83,"4000":84,"5000":85,"10000":89,"15000":89,"20000":90}' data-nobadge="1" data-noprice="1" data-slider="100,200,300,450,500,600,800,1000,2000,3000,4000,5000,10000,15000,20000" data-presets="100,500,1000,5000,20000" data-out="1" data-tiers='{"100":6.21,"200":10.99,"300":15.49,"450":18.45,"500":23.94,"600":26.94,"800":32.45,"1000":42.52,"2000":81.23,"3000":116.59,"4000":151.89,"5000":168.98,"10000":250.32,"15000":365.00,"20000":470.54}' data-max="20000" data-id="seg-ba-500" data-name="500 seguidores baratos Instagram" data-price="0">Adicionar</button></div>
           </div>
         </div>
         <div class="card" data-cat="curt">
@@ -1145,7 +1145,9 @@
     $q('#qTotal').textContent=fmt(priceFor(cur.qty)); paintRange();
     $q('#qMin').textContent='Mín. '+cur.min+' · máx. '+cur.max.toLocaleString('pt-BR');
     const tot=priceFor(cur.qty), oldTot=cur.qty*cur.old;
-    $q('#qOld').innerHTML = cur.old>0 ? '<s>'+fmt(oldTot)+'</s> <em>-'+Math.round((1-cur.price/cur.old)*100)+'%</em>' : '';
+    const dq = cur.disc ? cur.disc[cur.qty] : undefined;
+    if(dq!==undefined){ $q('#qOld').innerHTML = '<s>'+fmt(Math.round(tot/(1-dq/100)))+'</s> <em>-'+dq+'%</em>'; }
+    else { $q('#qOld').innerHTML = cur.old>0 ? '<s>'+fmt(oldTot)+'</s> <em>-'+Math.round((1-cur.price/cur.old)*100)+'%</em>' : ''; }
     renderTitle();
     $q('#qStkTotal').textContent=fmt(priceFor(cur.qty)); $q('#qStkName').textContent=cur.qty.toLocaleString('pt-BR')+' '+cur.unit;
     document.querySelectorAll('#qTiles button').forEach(b=>b.classList.toggle('on', +b.dataset.q===cur.qty)); }
@@ -1161,7 +1163,7 @@
     });
   }
   function openPicker(btn){
-    cur={btn, step: +(btn.dataset.step)||50, continuous: btn.dataset.continuous==='1', sliderPresets:(btn.dataset.slider?btn.dataset.slider.split(',').map(Number):null), noprice: !!btn.dataset.noprice, nobadge: !!btn.dataset.nobadge, presets:(btn.dataset.presets?btn.dataset.presets.split(',').map(Number):null), out:(btn.dataset.out||'').split(',').filter(Boolean).map(Number), tiers:(()=>{try{return JSON.parse(btn.dataset.tiers||'null')||null}catch(e){return null}})(), min:(btn.dataset.min!==undefined?+btn.dataset.min:50), max:+btn.dataset.max||20000, unit:btn.dataset.unit||'seguidores', price:parseFloat(btn.dataset.price)||0, old:parseFloat(btn.dataset.old)||0, name:btn.dataset.name||'', qty:50};
+    cur={btn, step: +(btn.dataset.step)||50, continuous: btn.dataset.continuous==='1', sliderPresets:(btn.dataset.slider?btn.dataset.slider.split(',').map(Number):null), noprice: !!btn.dataset.noprice, nobadge: !!btn.dataset.nobadge, presets:(btn.dataset.presets?btn.dataset.presets.split(',').map(Number):null), out:(btn.dataset.out||'').split(',').filter(Boolean).map(Number), tiers:(()=>{try{return JSON.parse(btn.dataset.tiers||'null')||null}catch(e){return null}})(), min:(btn.dataset.min!==undefined?+btn.dataset.min:50), max:+btn.dataset.max||20000, disc:(()=>{try{return JSON.parse(btn.dataset.discounts||'null')||null}catch(e){return null}})(), unit:btn.dataset.unit||'seguidores', price:parseFloat(btn.dataset.price)||0, old:parseFloat(btn.dataset.old)||0, name:btn.dataset.name||'', qty:50};
     const card=btn.closest('.card'); const cov=card && card.querySelector('.cover');
     $q('#qMedia').innerHTML = cov ? cov.outerHTML : '';
     cur.base=(cur.name||'').replace(/^[\d.,\s]+/,'').split(' ').filter(Boolean).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ').replace(/\s(Instagram|Tiktok|Youtube)$/i,(m,n)=>' - '+n.toUpperCase()); renderTitle();
